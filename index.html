@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BACCARAT TRACKER</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+
+body {
+font-family: ‘Cinzel’, serif;
+background: #07160d;
+color: #dfd6b0;
+max-width: 430px;
+margin: 0 auto;
+min-height: 100vh;
+min-height: 100dvh;
+}
+
+/* ═══════════════════════════════════════
+HEADER
+═══════════════════════════════════════ */
+#hdr {
+background: linear-gradient(180deg, #010603 0%, #0a1e10 100%);
+border-bottom: 1px solid #5a4010;
+padding: 0.55rem 1rem 0.5rem;
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: 0 4px 20px #000;
+}
+
+.hdr-top {
+display: flex;
+align-items: flex-start;
+justify-content: space-between;
+margin-bottom: 0.4rem;
+}
+
+.logo {
+font-family: ‘Cinzel Decorative’, serif;
+font-size: 0.92rem;
+color: #e8c060;
+letter-spacing: 0.08em;
+line-height: 1;
+}
+
+.sess-nm {
+font-size: 0.5rem;
+color: #7a6030;
+letter-spacing: 0.1em;
+margin-top: 0.2rem;
+max-width: 200px;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.add-btn {
+background: #1a3018;
+border: 1px solid #5a4010;
+border-radius: 5px;
+padding: 0.28em 0.7em;
+font-family: ‘Cinzel’, serif;
+font-size: 0.52rem;
+color: #e8c060;
+cursor: pointer;
+letter-spacing: 0.07em;
+white-space: nowrap;
+-webkit-appearance: none;
+appearance: none;
+}
+.add-btn:active { background: #2a4828; }
+
+.hdr-bal {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 0.55rem;
+}
+
+.bal-krw {
+font-family: ‘Cinzel’, serif;
+font-size: 1.55rem;
+font-weight: 700;
+line-height: 1;
+letter-spacing: 0.02em;
+color: #f4d878;
+}
+.bal-krw.pos { color: #7ee8a4; }
+.bal-krw.neg { color: #f09898; }
+.bal-krw.neu { color: #f4d878; }
+
+.bal-divider { width: 1px; height: 1.5rem; background: #5a4010; flex-shrink: 0; }
+
+.bal-sub { display: flex; flex-direction: column; gap: 0.12rem; justify-content: center; }
+
+.bal-jpy { font-size: 0.56rem; color: #9a8858; letter-spacing: 0.04em; line-height: 1; }
+
+.bal-pnl { font-size: 0.56rem; letter-spacing: 0.04em; line-height: 1; color: #7a6030; }
+.bal-pnl.pos { color: #44c468; }
+.bal-pnl.neg { color: #f05050; }
+.bal-pnl.zer { color: #7a6030; }
+
+/* ═══════════════════════════════════════
+TABS
+═══════════════════════════════════════ */
+.tabs {
+height: 44px;
+background: #020804;
+border-bottom: 1px solid #5a4010;
+display: flex;
+position: sticky;
+top: 0;
+z-index: 90;
+}
+
+.tb {
+flex: 1;
+border: none;
+background: transparent;
+cursor: pointer;
+font-family: ‘Cinzel’, serif;
+font-size: 0.6rem;
+color: #7a6030;
+letter-spacing: 0.1em;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 0.25em;
+position: relative;
+}
+.tb.on { color: #e8c060; }
+.tb.on::after {
+content: ‘’;
+position: absolute;
+bottom: 0;
+left: 18%; right: 18%;
+height: 2px;
+background: linear-gradient(90deg, transparent, #e8c060, transparent);
+}
+
+/* ═══════════════════════════════════════
+PAGES
+═══════════════════════════════════════ */
+.page { display: none; position: relative; z-index: 1; }
+.page.on { display: flex; flex-direction: column; }
+
+#page-input {
+overflow: hidden;
+padding: 0.6rem 0.9rem 0.55rem;
+gap: 0.42rem;
+}
+
+#page-history.on, #page-settings.on {
+display: block;
+overflow-y: auto;
+padding: 0.85rem 0.9rem;
+}
+
+/* ═══════════════════════════════════════
+CARD
+═══════════════════════════════════════ */
+.card {
+background: #0c2014;
+border: 1px solid #5a4010;
+border-radius: 10px;
+padding: 0.6rem 0.75rem;
+flex-shrink: 0;
+position: relative;
+}
+.card::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 10%; right: 10%;
+height: 1px;
+background: linear-gradient(90deg, transparent, #c8933a, transparent);
+opacity: 0.6;
+}
+
+.sec-title {
+font-size: 0.56rem;
+color: #c8933a;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+margin-bottom: 0.5rem;
+display: flex;
+align-items: center;
+gap: 0.35rem;
+}
+.sec-title::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: linear-gradient(90deg, #5a4010, transparent);
+}
+
+/* ═══════════════════════════════════════
+BACCARAT TABLE
+═══════════════════════════════════════ */
+.bac-table {
+display: flex;
+border-radius: 8px;
+overflow: hidden;
+border: 1px solid #5a4010;
+height: 68px;
+}
+
+.bac-player {
+flex: 2;
+background: #0d1e3a;
+border-right: 1px solid #5a4010;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+gap: 0.15rem;
+}
+.bac-player:active { background: #1a3070; }
+.bac-player.on { background: #1a3470; box-shadow: inset 0 0 20px rgba(92,150,255,0.2); }
+
+.bac-banker {
+flex: 2;
+background: #3a0d0d;
+border-left: 1px solid #5a4010;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+gap: 0.15rem;
+}
+.bac-banker:active { background: #501515; }
+.bac-banker.on { background: #702020; box-shadow: inset 0 0 20px rgba(240,80,80,0.2); }
+
+.bac-tie {
+flex: 1;
+background: #0f2a16;
+border-left: 1px solid #5a4010;
+border-right: 1px solid #5a4010;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+gap: 0.1rem;
+}
+.bac-tie:active { background: #1a4020; }
+.bac-tie.on { background: #1a5028; box-shadow: inset 0 0 20px rgba(68,196,104,0.2); }
+
+.bac-label { font-family: ‘Cinzel’, serif; letter-spacing: 0.08em; font-weight: 600; }
+.bac-player .bac-label { font-size: 0.75rem; color: #88aaff; }
+.bac-player.on .bac-label { color: #c0d8ff; }
+.bac-banker .bac-label { font-size: 0.75rem; color: #ff9090; }
+.bac-banker.on .bac-label { color: #ffcccc; }
+.bac-tie .bac-label { font-size: 0.62rem; color: #70d888; }
+.bac-tie.on .bac-label { color: #aaf0bc; }
+
+.bac-odds { font-size: 0.52rem; color: #7a6030; }
+.bac-player.on .bac-odds,
+.bac-banker.on .bac-odds,
+.bac-tie.on .bac-odds { color: #c8933a; }
+
+.pair-row { display: flex; margin-top: 0.38rem; gap: 0.4rem; }
+
+.pair-opt {
+flex: 1;
+border: 1px solid #5a4010;
+border-radius: 6px;
+background: #102818;
+padding: 0.38em;
+text-align: center;
+cursor: pointer;
+font-size: 0.65rem;
+color: #b0a060;
+letter-spacing: 0.05em;
+}
+.pair-opt:first-child { border-color: #304080; }
+.pair-opt:last-child  { border-color: #802020; }
+.pair-opt.on:first-child { background: #0d1e3a; border-color: #5080c0; color: #a0c0ff; }
+.pair-opt.on:last-child  { background: #3a0d0d; border-color: #c04040; color: #ffb0b0; }
+
+/* ═══════════════════════════════════════
+CHIPS
+═══════════════════════════════════════ */
+.chip-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.3rem; }
+
+.chip {
+aspect-ratio: 1;
+border-radius: 50%;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: ‘Cinzel’, serif;
+font-size: 0.6rem;
+font-weight: 700;
+border-width: 2.5px;
+border-style: solid;
+position: relative;
+user-select: none;
+box-shadow: 0 2px 6px #000;
+}
+.chip::before {
+content: ‘’;
+position: absolute;
+inset: 4px;
+border-radius: 50%;
+border: 1px dashed rgba(255,255,255,0.18);
+}
+.chip:active { transform: scale(0.88); filter: brightness(1.2); }
+
+.ch1k   { background: #2a4898; border-color: #3a60b0; color: #c8d8ff; }
+.ch2k   { background: #602898; border-color: #7848b0; color: #ddc8ff; }
+.ch5k   { background: #882050; border-color: #c03880; color: #ffb8d8; }
+.ch10k  { background: #206820; border-color: #40a040; color: #a0f0a0; }
+.ch20k  { background: #785010; border-color: #c09030; color: #ffe080; }
+.ch50k  { background: #783030; border-color: #c06050; color: #ffccc0; }
+.ch100k { background: #282830; border-color: #7070a0; color: #d8d8f0; }
+.ch200k { background: #183048; border-color: #4080a0; color: #a0d8f0; }
+.ch500k { background: #582808; border-color: #a05828; color: #ffc890; }
+.ch1m   { background: #906018; border-color: #e8c040; color: #fff0b0; }
+.ch2m   { background: #982020; border-color: #e06060; color: #ffd0d0; }
+.ch5m   { background: #101010; border-color: #909090; color: #ffffff; }
+
+/* ═══════════════════════════════════════
+AMOUNT BOX
+═══════════════════════════════════════ */
+.amt-box {
+margin-top: 0.38rem;
+background: #081408;
+border: 1px solid #c8933a;
+border-radius: 8px;
+padding: 0.38rem 0.7rem;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 0.55rem;
+}
+
+.amt-main {
+font-family: ‘Cinzel’, serif;
+font-size: 1.35rem;
+font-weight: 700;
+color: #f4d878;
+letter-spacing: 0.04em;
+line-height: 1;
+}
+
+.amt-sep { width: 1px; height: 1.2rem; background: #5a4010; flex-shrink: 0; display: none; }
+
+.amt-jpy { font-size: 0.72rem; color: #9a8858; letter-spacing: 0.04em; white-space: nowrap; }
+
+/* ═══════════════════════════════════════
+BET ACTION BUTTONS
+═══════════════════════════════════════ */
+.bact-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.35rem; margin-top: 0.35rem; }
+
+.bact {
+border: 1px solid #5a4010;
+border-radius: 7px;
+background: #122a1a;
+padding: 0.42em;
+text-align: center;
+cursor: pointer;
+font-family: ‘Cinzel’, serif;
+font-size: 0.65rem;
+color: #c8b888;
+letter-spacing: 0.05em;
+-webkit-appearance: none;
+appearance: none;
+}
+.bact:active { background: #283a18; color: #e8c060; }
+.bact.rb { border-color: #8a6020; color: #e8c060; }
+
+/* ═══════════════════════════════════════
+RESULT BUTTONS
+═══════════════════════════════════════ */
+.res-row { display: grid; grid-template-columns: 1fr 0.6fr 1fr; gap: 0.35rem; }
+
+.ropt {
+border: 1px solid #5a4010;
+border-radius: 7px;
+background: #102818;
+padding: 0.48em 0.2em;
+text-align: center;
+cursor: pointer;
+}
+.ropt-lbl { font-size: 0.78rem; color: #b8a878; letter-spacing: 0.06em; }
+
+.ropt.on.player { background: #0d1e3a; border-color: #5080c0; }
+.ropt.on.player .ropt-lbl { color: #8ab8ff; }
+.ropt.on.banker { background: #3a0d0d; border-color: #c04040; }
+.ropt.on.banker .ropt-lbl { color: #ff9898; }
+.ropt.on.tie    { background: #0d2a16; border-color: #40a060; }
+.ropt.on.tie    .ropt-lbl { color: #60e880; }
+
+/* ═══════════════════════════════════════
+B6 ROW
+═══════════════════════════════════════ */
+.b6-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-top: 0.4rem;
+padding-top: 0.38rem;
+border-top: 1px solid #5a4010;
+}
+.b6-lbl { font-size: 0.68rem; color: #dfd6b0; letter-spacing: 0.04em; }
+.b6-sub { font-size: 0.56rem; color: #7a6030; margin-top: 0.06rem; }
+
+.tog {
+width: 36px;
+height: 20px;
+background: #1a2a1a;
+border: 1px solid #5a4010;
+border-radius: 10px;
+position: relative;
+cursor: pointer;
+flex-shrink: 0;
+}
+.tog::after {
+content: ‘’;
+position: absolute;
+width: 13px;
+height: 13px;
+background: #5a4010;
+border-radius: 50%;
+top: 3px;
+left: 3px;
+transition: transform 0.2s, background 0.2s;
+}
+.tog.on { background: #3a0e0e; border-color: #c04040; }
+.tog.on::after { transform: translateX(16px); background: #f06060; }
+
+/* ═══════════════════════════════════════
+BOTTOM (PNL + REC BUTTON)
+═══════════════════════════════════════ */
+.btm { display: flex; gap: 0.45rem; flex-shrink: 0; align-items: stretch; }
+
+.pnl-box {
+flex: 1;
+background: #0c2014;
+border: 1px solid #8a6020;
+border-radius: 8px;
+padding: 0.42rem 0.6rem;
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+.pnl-lbl { font-size: 0.52rem; color: #7a6030; letter-spacing: 0.14em; text-transform: uppercase; }
+.pnl-val { font-size: 0.95rem; font-weight: 700; margin-top: 0.06rem; color: #7a6030; }
+.pnl-val.pos { color: #7aefa0; }
+.pnl-val.neg { color: #ff8080; }
+.pnl-val.zer { color: #7a6030; }
+
+.rec-btn {
+flex-shrink: 0;
+min-width: 72px;
+background: linear-gradient(140deg, #5a3205, #c8933a, #6a3e08);
+border: none;
+border-radius: 8px;
+font-family: ‘Cinzel’, serif;
+font-size: 0.85rem;
+font-weight: 700;
+color: #020804;
+letter-spacing: 0.07em;
+cursor: pointer;
+-webkit-appearance: none;
+appearance: none;
+}
+.rec-btn:active { opacity: 0.75; }
+.rec-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+
+/* ═══════════════════════════════════════
+HISTORY PAGE
+═══════════════════════════════════════ */
+.hist-ctl { display: flex; gap: 0.45rem; align-items: center; margin-bottom: 0.65rem; }
+
+.sel-w { flex: 1; position: relative; }
+.sel-w select {
+width: 100%;
+background: #0c2014;
+border: 1px solid #5a4010;
+border-radius: 8px;
+padding: 0.52em 1.8em 0.52em 0.75em;
+font-family: ‘Cinzel’, serif;
+font-size: 0.72rem;
+color: #e8c060;
+outline: none;
+cursor: pointer;
+-webkit-appearance: none;
+appearance: none;
+}
+.sel-w select option { background: #0c2014; color: #e8c060; }
+.sel-arr { position: absolute; right: 0.55rem; top: 50%; transform: translateY(-50%); font-size: 0.52rem; color: #7a6030; pointer-events: none; }
+
+.nsb {
+background: #1a3018;
+border: 1px solid #5a4010;
+border-radius: 7px;
+padding: 0.52em 0.8em;
+font-family: ‘Cinzel’, serif;
+font-size: 0.68rem;
+color: #e8c060;
+cursor: pointer;
+white-space: nowrap;
+-webkit-appearance: none;
+appearance: none;
+}
+.nsb:active { background: #283a28; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.38rem; margin-bottom: 0.65rem; }
+.stat-box { background: #0c2014; border: 1px solid #5a4010; border-radius: 8px; padding: 0.52rem 0.25rem; text-align: center; }
+.stat-v { font-size: 0.88rem; color: #e8c060; }
+.stat-v.pos { color: #44c468; }
+.stat-v.neg { color: #f05050; }
+.stat-l { font-size: 0.5rem; color: #7a6030; margin-top: 0.12rem; letter-spacing: 0.1em; }
+
+.road-box { background: #0c2014; border: 1px solid #5a4010; border-radius: 10px; padding: 0.55rem 0.65rem; margin-bottom: 0.65rem; }
+.road-l { font-size: 0.52rem; color: #7a6030; letter-spacing: 0.18em; margin-bottom: 0.38rem; }
+.road-dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.rd { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.58rem; font-weight: 700; flex-shrink: 0; }
+.rd.player { background: #0d1e3a; border: 1.5px solid #5080c0; color: #8ab8ff; }
+.rd.banker { background: #3a0d0d; border: 1.5px solid #c04040; color: #ff9898; }
+.rd.tie    { background: #0d2a16; border: 1.5px solid #40a060; color: #60e880; }
+
+.hist-sec-hdr { display: flex; align-items: center; margin-bottom: 0.4rem; }
+.hist-sec-lbl { font-size: 0.52rem; color: #7a6030; letter-spacing: 0.18em; text-transform: uppercase; }
+
+.rlist { display: flex; flex-direction: column; gap: 0.38rem; }
+.rc {
+background: #0c2014;
+border: 1px solid #5a4010;
+border-radius: 9px;
+padding: 0.55rem 0.7rem;
+display: grid;
+grid-template-columns: 1.6rem auto 1fr auto auto;
+align-items: center;
+gap: 0.4rem;
+}
+.rn { font-size: 0.6rem; color: #7a6030; text-align: center; }
+
+.rbadge { font-size: 0.62rem; padding: 0.2em 0.5em; border-radius: 20px; white-space: nowrap; letter-spacing: 0.04em; }
+.rbadge.player { background: #0d1e3a; color: #8ab8ff; border: 1px solid #5080c0; }
+.rbadge.banker { background: #3a0d0d; color: #ff9898; border: 1px solid #c04040; }
+.rbadge.tie    { background: #0d2a16; color: #60e880; border: 1px solid #40a060; }
+
+.ri { font-size: 0.65rem; color: #9a8858; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ri strong { color: #dfd6b0; }
+
+.rp { font-size: 0.82rem; font-weight: 700; text-align: right; white-space: nowrap; color: #7a6030; }
+.rp.pos { color: #7aefa0; }
+.rp.neg { color: #ff8080; }
+.rp.zer { color: #7a6030; }
+
+.rdel {
+background: #1a1010;
+border: 1px solid #602020;
+border-radius: 4px;
+color: #c04040;
+font-size: 0.8rem;
+cursor: pointer;
+padding: 0.18em 0.38em;
+line-height: 1;
+flex-shrink: 0;
+-webkit-appearance: none;
+appearance: none;
+}
+.rdel:active { background: #3a1010; color: #ff4040; }
+
+.empty { text-align: center; color: #7a6030; font-size: 0.76rem; padding: 2.5rem 0; letter-spacing: 0.1em; }
+
+/* ═══════════════════════════════════════
+SETTINGS PAGE
+═══════════════════════════════════════ */
+.ss { margin-bottom: 0.72rem; }
+.ss-t { font-size: 0.55rem; color: #9a8858; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.38rem; padding-left: 0.15rem; }
+.sc { background: #0c2014; border: 1px solid #5a4010; border-radius: 10px; overflow: hidden; }
+
+.sr {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0.7rem 0.9rem;
+border-bottom: 1px solid #1a3018;
+}
+.sr:last-child { border-bottom: none; }
+.sn { font-size: 0.76rem; color: #dfd6b0; letter-spacing: 0.04em; }
+.sd { font-size: 0.58rem; color: #7a6030; margin-top: 0.07rem; }
+
+.cr { display: flex; align-items: center; gap: 0.38rem; }
+
+.cb {
+width: 26px;
+height: 26px;
+border-radius: 50%;
+background: #1a3018;
+border: 1px solid #5a4010;
+color: #e8c060;
+font-size: 0.9rem;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+-webkit-appearance: none;
+appearance: none;
+line-height: 1;
+}
+.cb:active { background: #c8933a; color: #020804; }
+.cv { font-size: 0.82rem; color: #e8c060; min-width: 2.8rem; text-align: center; }
+
+.mseg { display: flex; border: 1px solid #5a4010; border-radius: 6px; overflow: hidden; }
+.mo {
+flex: 1;
+padding: 0.35em 0.45em;
+text-align: center;
+cursor: pointer;
+font-family: ‘Cinzel’, serif;
+font-size: 0.62rem;
+color: #7a6030;
+background: #0c2014;
+border-right: 1px solid #5a4010;
+letter-spacing: 0.04em;
+-webkit-appearance: none;
+appearance: none;
+}
+.mo:last-child { border-right: none; }
+.mo.on { background: #2a3810; color: #e8c060; }
+
+.ni {
+width: 100px;
+text-align: right;
+background: #081408;
+border: 1px solid #5a4010;
+border-radius: 5px;
+padding: 0.32em 0.55em;
+font-family: ‘Cinzel’, serif;
+font-size: 0.82rem;
+color: #e8c060;
+outline: none;
+-webkit-appearance: none;
+appearance: none;
+}
+.ni:focus { border-color: #e8c060; }
+
+.save-btn {
+width: 100%;
+background: linear-gradient(135deg, #3e2004, #c8933a, #3e2004);
+border: none;
+border-radius: 8px;
+padding: 0.75em;
+font-family: ‘Cinzel’, serif;
+font-size: 0.8rem;
+font-weight: 700;
+color: #020804;
+cursor: pointer;
+letter-spacing: 0.1em;
+margin-top: 0.4rem;
+-webkit-appearance: none;
+appearance: none;
+}
+.save-btn:active { opacity: 0.8; }
+
+.dr {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0.7rem 0.9rem;
+border-bottom: 1px solid #1a3018;
+cursor: pointer;
+}
+.dr:last-child { border-bottom: none; }
+.dn { font-size: 0.76rem; color: #dfd6b0; }
+.dr.danger .dn { color: #ff8080; }
+.da { color: #7a6030; font-size: 0.68rem; }
+
+/* ═══════════════════════════════════════
+MODAL
+═══════════════════════════════════════ */
+.ov {
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.88);
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 200;
+padding: 1.5rem;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.22s;
+}
+.ov.on { opacity: 1; pointer-events: all; }
+
+.md {
+background: #0a1e10;
+border: 1px solid #5a4010;
+border-radius: 13px;
+width: 100%;
+max-width: 310px;
+padding: 1.4rem;
+box-shadow: 0 30px 60px #000;
+transform: translateY(16px) scale(0.97);
+transition: transform 0.22s;
+position: relative;
+}
+.md::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 10%; right: 10%;
+height: 1px;
+background: linear-gradient(90deg, transparent, #e8c060, transparent);
+opacity: 0.6;
+}
+.ov.on .md { transform: translateY(0) scale(1); }
+
+.mt {
+font-family: ‘Cinzel Decorative’, serif;
+font-size: 0.85rem;
+color: #e8c060;
+letter-spacing: 0.07em;
+margin-bottom: 0.85rem;
+}
+
+.mi {
+width: 100%;
+background: #081408;
+border: 1px solid #5a4010;
+border-radius: 7px;
+padding: 0.58em 0.7em;
+font-size: 0.9rem;
+font-family: system-ui, sans-serif;
+color: #dfd6b0;
+outline: none;
+margin-bottom: 0.4rem;
+-webkit-appearance: none;
+appearance: none;
+}
+.mi:focus { border-color: #e8c060; }
+.msub { font-size: 0.57rem; color: #7a6030; margin-bottom: 0.85rem; }
+
+.mbb { display: flex; gap: 0.45rem; }
+.mcan {
+flex: 1;
+background: #0c2014;
+border: 1px solid #5a4010;
+border-radius: 7px;
+padding: 0.6em;
+font-family: ‘Cinzel’, serif;
+font-size: 0.68rem;
+color: #7a6030;
+cursor: pointer;
+letter-spacing: 0.07em;
+-webkit-appearance: none;
+appearance: none;
+}
+.mok {
+flex: 2;
+background: linear-gradient(135deg, #3e2004, #c8933a);
+border: none;
+border-radius: 7px;
+padding: 0.6em;
+font-family: ‘Cinzel’, serif;
+font-size: 0.68rem;
+color: #020804;
+font-weight: 700;
+cursor: pointer;
+letter-spacing: 0.07em;
+-webkit-appearance: none;
+appearance: none;
+}
+
+/* ═══════════════════════════════════════
+TOAST
+═══════════════════════════════════════ */
+.tst {
+position: fixed;
+bottom: 1rem;
+left: 50%;
+transform: translateX(-50%) translateY(6px);
+background: #0a1e10;
+border: 1px solid #5a4010;
+color: #e8c060;
+padding: 0.48em 1.1em;
+border-radius: 20px;
+font-size: 0.66rem;
+letter-spacing: 0.07em;
+opacity: 0;
+transition: opacity 0.22s, transform 0.22s;
+z-index: 300;
+pointer-events: none;
+white-space: nowrap;
+box-shadow: 0 4px 20px #000;
+}
+.tst.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+
+<div id="hdr">
+  <div class="hdr-top">
+    <div>
+      <div class="logo">BACCARAT</div>
+      <div class="sess-nm" id="sess-nm">— NO SESSION —</div>
+    </div>
+    <button class="add-btn" onclick="openOv('add-funds')">＋ 資金追加</button>
+  </div>
+  <div class="hdr-bal">
+    <div class="bal-krw neu" id="bal-krw">₩0</div>
+    <div class="bal-divider"></div>
+    <div class="bal-sub">
+      <div class="bal-jpy" id="bal-jpy">≈ ¥0</div>
+      <div class="bal-pnl zer" id="bal-pnl">P&amp;L ±0</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TABS ══ -->
+
+<div class="tabs">
+  <button class="tb on" id="tb-input"    onclick="switchTab('input')"   >✍ 入力</button>
+  <button class="tb"    id="tb-history"  onclick="switchTab('history')" >♠ 履歴</button>
+  <button class="tb"    id="tb-settings" onclick="switchTab('settings')">⚙ 設定</button>
+</div>
+
+<!-- ══ INPUT PAGE ══ -->
+
+<div class="page on" id="page-input">
+
+  <!-- ① 賭け先 -->
+
+  <div class="card">
+    <div class="sec-title">① 賭け先</div>
+    <div class="bac-table">
+      <div class="bac-player" id="bs-player" onclick="selSide('player')">
+        <div class="bac-label">PLAYER</div>
+        <div class="bac-odds" id="od-player">×1</div>
+      </div>
+      <div class="bac-tie" id="bs-tie" onclick="selSide('tie')">
+        <div class="bac-label">TIE</div>
+        <div class="bac-odds" id="od-tie">×8</div>
+      </div>
+      <div class="bac-banker" id="bs-banker" onclick="selSide('banker')">
+        <div class="bac-label">BANKER</div>
+        <div class="bac-odds" id="od-banker">×0.95</div>
+      </div>
+    </div>
+    <div class="pair-row">
+      <div class="pair-opt" id="bs-ppair" onclick="selSide('ppair')">
+        PLAYER PAIR <span id="od-ppair">×11</span>
+      </div>
+      <div class="pair-opt" id="bs-bpair" onclick="selSide('bpair')">
+        BANKER PAIR <span id="od-bpair">×11</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 賭け額 -->
+
+  <div class="card">
+    <div class="sec-title">② 賭け額</div>
+    <div class="chip-row">
+      <div class="chip ch1k"   onclick="addChip(1000)"   >1K</div>
+      <div class="chip ch2k"   onclick="addChip(2000)"   >2K</div>
+      <div class="chip ch5k"   onclick="addChip(5000)"   >5K</div>
+      <div class="chip ch10k"  onclick="addChip(10000)"  >10K</div>
+      <div class="chip ch20k"  onclick="addChip(20000)"  >20K</div>
+      <div class="chip ch50k"  onclick="addChip(50000)"  >50K</div>
+      <div class="chip ch100k" onclick="addChip(100000)" >100K</div>
+      <div class="chip ch200k" onclick="addChip(200000)" >200K</div>
+      <div class="chip ch500k" onclick="addChip(500000)" >500K</div>
+      <div class="chip ch1m"   onclick="addChip(1000000)">1M</div>
+      <div class="chip ch2m"   onclick="addChip(2000000)">2M</div>
+      <div class="chip ch5m"   onclick="addChip(5000000)">5M</div>
+    </div>
+    <div class="amt-box">
+      <div class="amt-main" id="amt-main">₩ 0</div>
+      <div class="amt-sep"  id="amt-sep"></div>
+      <div class="amt-jpy"  id="amt-jpy"></div>
+    </div>
+    <div class="bact-row">
+      <div class="bact"    onclick="clearAmt()">🗑 クリア</div>
+      <div class="bact"    onclick="undoChip()">↩ 戻る</div>
+      <div class="bact rb" onclick="rebet()"   >♻ リベット</div>
+    </div>
+  </div>
+
+  <!-- ③ 結果 -->
+
+  <div class="card">
+    <div class="sec-title">③ 結果</div>
+    <div class="res-row">
+      <div class="ropt" id="rs-player" onclick="selRes('player')"><div class="ropt-lbl">PLAYER</div></div>
+      <div class="ropt" id="rs-tie"    onclick="selRes('tie')"   ><div class="ropt-lbl">TIE</div></div>
+      <div class="ropt" id="rs-banker" onclick="selRes('banker')"><div class="ropt-lbl">BANKER</div></div>
+    </div>
+    <div class="b6-row" id="b6-row" style="display:none">
+      <div>
+        <div class="b6-lbl">Banker 6 で勝利</div>
+        <div class="b6-sub">ノーコミ → 払い戻し×0.5</div>
+      </div>
+      <div class="tog" id="b6tog" onclick="togB6()"></div>
+    </div>
+    <div id="pair-res-row" style="display:none">
+      <div style="display:flex;gap:0.4rem;margin-top:0.38rem;padding-top:0.35rem;border-top:1px solid #5a4010">
+        <div class="pair-opt" id="pr-ppair" onclick="togPairRes('ppair')" style="border-color:#304080">P.Pair 成立</div>
+        <div class="pair-opt" id="pr-bpair" onclick="togPairRes('bpair')" style="border-color:#802020">B.Pair 成立</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM -->
+
+  <div class="btm">
+    <div class="pnl-box">
+      <div class="pnl-lbl">損益プレビュー</div>
+      <div class="pnl-val zer" id="pnl-val">—</div>
+    </div>
+    <button class="rec-btn" id="rec-btn" onclick="recordRound()" disabled>REC</button>
+  </div>
+
+</div><!-- /input -->
+
+<!-- ══ HISTORY PAGE ══ -->
+
+<div class="page" id="page-history">
+  <div class="hist-ctl">
+    <div class="sel-w">
+      <select id="sess-sel" onchange="onSessChg()"></select>
+      <span class="sel-arr">▼</span>
+    </div>
+    <button class="nsb" onclick="openOv('new-session')">＋ 新規</button>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-box"><div class="stat-v" id="st-r">0</div><div class="stat-l">ROUNDS</div></div>
+    <div class="stat-box"><div class="stat-v" id="st-w">0</div><div class="stat-l">WIN</div></div>
+    <div class="stat-box"><div class="stat-v" id="st-l">0</div><div class="stat-l">LOSE</div></div>
+    <div class="stat-box"><div class="stat-v" id="st-p">₩0</div><div class="stat-l">P&amp;L</div></div>
+  </div>
+  <div class="road-box">
+    <div class="road-l">BEAD ROAD</div>
+    <div class="road-dots" id="rgrid"></div>
+  </div>
+  <div class="hist-sec-hdr">
+    <div class="hist-sec-lbl">ROUND HISTORY</div>
+  </div>
+  <div class="rlist" id="rlist"><div class="empty">NO RECORDS YET</div></div>
+</div>
+
+<!-- ══ SETTINGS PAGE ══ -->
+
+<div class="page" id="page-settings">
+  <div class="ss">
+    <div class="ss-t">初期資産</div>
+    <div class="sc">
+      <div class="sr">
+        <div><div class="sn">初期資産</div><div class="sd">新セッション開始時の持ち込み額 (₩)</div></div>
+        <input class="ni" id="cfg-init" type="number" value="500000" step="10000">
+      </div>
+    </div>
+  </div>
+  <div class="ss">
+    <div class="ss-t">コミッション</div>
+    <div class="sc">
+      <div class="sr">
+        <div><div class="sn">モード</div><div class="sd" id="mode-d">Banker勝利に手数料あり</div></div>
+        <div class="mseg">
+          <div class="mo on" id="m-comm" onclick="setMode('commission')">通常</div>
+          <div class="mo"    id="m-noco" onclick="setMode('nocomm')">ノーコミ</div>
+        </div>
+      </div>
+      <div class="sr" id="comm-row">
+        <div><div class="sn">手数料率</div><div class="sd">Banker勝利時の控除率 (%)</div></div>
+        <div class="cr">
+          <button class="cb" onclick="adj('commRate',-1)">－</button>
+          <span class="cv" id="cv-commRate">5%</span>
+          <button class="cb" onclick="adj('commRate',+1)">＋</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ss">
+    <div class="ss-t">配当倍率</div>
+    <div class="sc">
+      <div class="sr">
+        <div><div class="sn">Tie 配当</div></div>
+        <div class="cr"><button class="cb" onclick="adj('tieOdds',-1)">－</button><span class="cv" id="cv-tieOdds">8×</span><button class="cb" onclick="adj('tieOdds',+1)">＋</button></div>
+      </div>
+      <div class="sr">
+        <div><div class="sn">Player Pair</div></div>
+        <div class="cr"><button class="cb" onclick="adj('ppairOdds',-1)">－</button><span class="cv" id="cv-ppairOdds">11×</span><button class="cb" onclick="adj('ppairOdds',+1)">＋</button></div>
+      </div>
+      <div class="sr">
+        <div><div class="sn">Banker Pair</div></div>
+        <div class="cr"><button class="cb" onclick="adj('bpairOdds',-1)">－</button><span class="cv" id="cv-bpairOdds">11×</span><button class="cb" onclick="adj('bpairOdds',+1)">＋</button></div>
+      </div>
+    </div>
+  </div>
+  <button class="save-btn" onclick="saveCfg()">SAVE SETTINGS</button>
+  <div class="ss" style="margin-top:1.2rem">
+    <div class="ss-t">データ管理</div>
+    <div class="sc">
+      <div class="dr" onclick="exportData()"><div class="dn">JSONエクスポート</div><div class="da">→</div></div>
+      <div class="dr danger" onclick="if(confirm('全データを削除しますか？'))clearAll()"><div class="dn">全データを削除</div><div class="da">→</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+
+<div class="ov" id="ov-new-session">
+  <div class="md">
+    <div class="mt">NEW SESSION</div>
+    <input class="mi" id="ns-inp" placeholder="例: ソウル 2025/3 夜" maxlength="30">
+    <div class="msub">セッション名を入力してください</div>
+    <div class="mbb">
+      <button class="mcan" onclick="closeOv('new-session')">CANCEL</button>
+      <button class="mok"  onclick="createSess()">CREATE</button>
+    </div>
+  </div>
+</div>
+<div class="ov" id="ov-add-funds">
+  <div class="md">
+    <div class="mt">ADD FUNDS</div>
+    <input class="mi" id="af-inp" type="number" placeholder="追加金額 (₩)" min="1000" step="1000">
+    <div class="msub">現在のセッションに資金を追加します</div>
+    <div class="mbb">
+      <button class="mcan" onclick="closeOv('add-funds')">CANCEL</button>
+      <button class="mok"  onclick="addFunds()">ADD</button>
+    </div>
+  </div>
+</div>
+
+<div class="tst" id="tst"></div>
+
+<script>
+// ═══ DATA ═══
+const KEY = 'baccarat_v5';
+const JPY = 0.11;
+function initDB() { return { sessions: [], config: defCfg(), activeSession: null }; }
+function defCfg() { return { initial: 500000, mode: 'commission', commRate: 5, tieOdds: 8, ppairOdds: 11, bpairOdds: 11 }; }
+function loadDB() { try { return JSON.parse(localStorage.getItem(KEY)) || initDB(); } catch(e) { return initDB(); } }
+function saveDB() { localStorage.setItem(KEY, JSON.stringify(db)); }
+var db = loadDB();
+
+// ═══ FORMAT ═══
+function fmtW(n) {
+  var a = Math.abs(n), s;
+  if (a === 0) s = '0';
+  else if (a < 10000) s = a.toLocaleString();
+  else if (a < 100000000) { var m = a / 10000; s = (Number.isInteger(m) ? m : parseFloat(m.toFixed(1))) + '万'; }
+  else { var o = a / 100000000; s = (Number.isInteger(o) ? o : parseFloat(o.toFixed(1))) + '億'; }
+  return (n < 0 ? '-₩' : '₩') + s;
+}
+function fmtWF(n) { return (n < 0 ? '-₩' : '₩') + Math.abs(n).toLocaleString(); }
+function fmtJ(n) {
+  var j = Math.round(n * JPY), a = Math.abs(j);
+  var s = a < 10000 ? a.toLocaleString() : (Math.round(a / 1000) / 10) + '万';
+  return (j < 0 ? '−¥' : '≈ ¥') + s;
+}
+
+// ═══ UI ═══
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+
+function toast(m) {
+  var e = document.getElementById('tst');
+  e.textContent = m;
+  e.classList.add('on');
+  setTimeout(function() { e.classList.remove('on'); }, 2200);
+}
+
+function openOv(n) {
+  document.getElementById('ov-' + n).classList.add('on');
+  var i = document.querySelector('#ov-' + n + ' .mi');
+  if (i) { i.value = ''; setTimeout(function() { i.focus(); }, 100); }
+}
+function closeOv(n) { document.getElementById('ov-' + n).classList.remove('on'); }
+
+function switchTab(id) {
+  ['input', 'history', 'settings'].forEach(function(t) {
+    document.getElementById('page-' + t).classList.toggle('on', t === id);
+    document.getElementById('tb-' + t).classList.toggle('on', t === id);
+  });
+  if (id === 'history') renderHist();
+  if (id === 'settings') renderCfg();
+}
+
+// ═══ BALANCE ═══
+function activeSess() { return db.sessions.find(function(s) { return s.id === db.activeSession; }) || null; }
+function sessBal(s) { return db.config.initial + (s.fundsAdded || 0) + s.rounds.reduce(function(x, r) { return x + r.pnl; }, 0); }
+
+function updateTopbar() {
+  var s = activeSess();
+  document.getElementById('sess-nm').textContent = s ? s.name : '— NO SESSION —';
+  var bal = s ? sessBal(s) : 0;
+  var pnl = s ? bal - (db.config.initial + (s.fundsAdded || 0)) : 0;
+  var ke = document.getElementById('bal-krw');
+  ke.textContent = fmtWF(bal);
+  ke.className = 'bal-krw ' + (pnl > 0 ? 'pos' : pnl < 0 ? 'neg' : 'neu');
+  document.getElementById('bal-jpy').textContent = fmtJ(bal);
+  var pe = document.getElementById('bal-pnl');
+  pe.textContent = 'P&L ' + (pnl >= 0 ? '+' : '') + fmtW(pnl);
+  pe.className = 'bal-pnl ' + (pnl > 0 ? 'pos' : pnl < 0 ? 'neg' : 'zer');
+}
+
+// ═══ SESSION ═══
+function createSess() {
+  var name = document.getElementById('ns-inp').value.trim();
+  if (!name) { toast('名前を入力してください'); return; }
+  var s = { id: uid(), name: name, createdAt: Date.now(), rounds: [], fundsAdded: 0 };
+  db.sessions.unshift(s);
+  db.activeSession = s.id;
+  saveDB(); closeOv('new-session'); updateTopbar(); renderSessSelect();
+  toast('Session: ' + name);
+}
+
+function addFunds() {
+  var s = activeSess();
+  if (!s) { toast('セッションを選択してください'); return; }
+  var a = parseInt(document.getElementById('af-inp').value) || 0;
+  if (a < 1000) { toast('₩1,000以上で入力してください'); return; }
+  s.fundsAdded = (s.fundsAdded || 0) + a;
+  s.rounds.push({ id: uid(), ts: Date.now(), type: 'add-funds', amount: a, pnl: 0 });
+  saveDB(); closeOv('add-funds'); updateTopbar(); renderHist();
+  toast('追加: ' + fmtW(a));
+}
+
+function renderSessSelect() {
+  var sel = document.getElementById('sess-sel');
+  if (db.sessions.length === 0) { sel.innerHTML = '<option value="">— セッションなし —</option>'; return; }
+  sel.innerHTML = db.sessions.map(function(s) {
+    return '<option value="' + s.id + '"' + (s.id === db.activeSession ? ' selected' : '') + '>' + s.name + '</option>';
+  }).join('');
+}
+
+function onSessChg() {
+  db.activeSession = document.getElementById('sess-sel').value || null;
+  saveDB(); updateTopbar(); renderHist();
+}
+
+// ═══ INPUT FORM ═══
+var form = { side: null, res: null, b6: false, ppair: false, bpair: false };
+var chips = [];
+var lastBet = { side: null, amount: 0 };
+
+function selSide(side) {
+  form.side = side;
+  ['player', 'tie', 'banker'].forEach(function(s) {
+    var e = document.getElementById('bs-' + s);
+    if (!e) return;
+    var base = e.className.split(' ')[0];
+    e.className = base + (s === side ? ' on' : '');
+  });
+  ['ppair', 'bpair'].forEach(function(s) {
+    var e = document.getElementById('bs-' + s);
+    if (e) e.classList.toggle('on', s === side);
+  });
+  document.getElementById('pair-res-row').style.display = (side === 'ppair' || side === 'bpair') ? 'block' : 'none';
+  updPreview();
+}
+
+function addChip(v) { chips.push(v); updAmt(); }
+function clearAmt() { chips = []; updAmt(); }
+function undoChip() { if (chips.length > 0) { chips.pop(); updAmt(); } }
+
+function rebet() {
+  if (lastBet.amount <= 0) { toast('前回の賭けがありません'); return; }
+  if (lastBet.side) selSide(lastBet.side);
+  chips = [];
+  var rem = lastBet.amount;
+  [5000000,2000000,1000000,500000,200000,100000,50000,20000,10000,5000,2000,1000].forEach(function(v) {
+    while (rem >= v) { chips.push(v); rem -= v; }
+  });
+  updAmt();
+  toast('リベット: ' + fmtW(lastBet.amount));
+}
+
+function getAmt() { return chips.reduce(function(a, b) { return a + b; }, 0); }
+
+function updAmt() {
+  var t = getAmt();
+  var raw = fmtW(t).replace('₩', '').replace('-', '');
+  document.getElementById('amt-main').textContent = '₩ ' + raw;
+  var hasJpy = t >= 1000;
+  document.getElementById('amt-jpy').textContent = hasJpy ? fmtJ(t) : '';
+  document.getElementById('amt-sep').style.display = hasJpy ? 'block' : 'none';
+  updPreview();
+}
+
+function selRes(r) {
+  form.res = r;
+  ['player', 'tie', 'banker'].forEach(function(v) {
+    document.getElementById('rs-' + v).className = 'ropt' + (v === r ? ' on ' + v : '');
+  });
+  var showB6 = r === 'banker' && db.config.mode === 'nocomm';
+  document.getElementById('b6-row').style.display = showB6 ? 'flex' : 'none';
+  if (r !== 'banker') { form.b6 = false; document.getElementById('b6tog').classList.remove('on'); }
+  updPreview(); updRecBtn();
+}
+
+function togB6() {
+  form.b6 = !form.b6;
+  document.getElementById('b6tog').classList.toggle('on', form.b6);
+  updPreview();
+}
+
+function togPairRes(t) {
+  form[t] = !form[t];
+  document.getElementById('pr-' + t).classList.toggle('on', form[t]);
+  updPreview();
+}
+
+function calcPnL() {
+  var cfg = db.config, amt = getAmt();
+  if (!form.side || !form.res || amt <= 0) return null;
+  var p = 0, s = form.side, r = form.res;
+  if (s === 'player') {
+    if (r === 'player') p += amt; else if (r === 'banker') p -= amt;
+  } else if (s === 'banker') {
+    if (r === 'banker') p += cfg.mode === 'nocomm' ? (form.b6 ? Math.floor(amt * 0.5) : amt) : Math.floor(amt * (1 - cfg.commRate / 100));
+    else if (r === 'player') p -= amt;
+  } else if (s === 'tie') {
+    p += r === 'tie' ? amt * cfg.tieOdds : -amt;
+  } else if (s === 'ppair') {
+    p += form.ppair ? amt * cfg.ppairOdds : -amt;
+  } else if (s === 'bpair') {
+    p += form.bpair ? amt * cfg.bpairOdds : -amt;
+  }
+  return p;
+}
+
+function updPreview() {
+  var pnl = calcPnL();
+  var ve = document.getElementById('pnl-val');
+  if (pnl === null) { ve.textContent = '—'; ve.className = 'pnl-val zer'; }
+  else {
+    ve.textContent = (pnl >= 0 ? '+' : '') + fmtW(pnl) + '  (' + fmtJ(pnl) + ')';
+    ve.className = 'pnl-val ' + (pnl > 0 ? 'pos' : pnl < 0 ? 'neg' : 'zer');
+  }
+  updRecBtn();
+}
+
+function updRecBtn() {
+  document.getElementById('rec-btn').disabled = !(form.side && form.res && getAmt() >= 1000);
+}
+
+function recordRound() {
+  if (!db.activeSession) { toast('セッションを作成してください'); openOv('new-session'); return; }
+  var pnl = calcPnL();
+  if (pnl === null) return;
+  var s = activeSess(), amt = getAmt();
+  s.rounds.push({ id: uid(), ts: Date.now(), type: 'round', betSide: form.side, amount: amt, result: form.res, b6: form.b6, ppairResult: form.ppair, bpairResult: form.bpair, pnl: pnl });
+  lastBet = { side: form.side, amount: amt };
+  saveDB(); updateTopbar();
+  toast((pnl >= 0 ? '+ ' : '') + fmtW(pnl));
+  resetForm();
+}
+
+function resetForm() {
+  form = { side: null, res: null, b6: false, ppair: false, bpair: false };
+  chips = [];
+  ['player', 'tie', 'banker'].forEach(function(s) { var e = document.getElementById('bs-' + s); if (e) e.className = e.className.split(' ')[0]; });
+  ['ppair', 'bpair'].forEach(function(s) { var e = document.getElementById('bs-' + s); if (e) e.classList.remove('on'); });
+  ['player', 'tie', 'banker'].forEach(function(v) { document.getElementById('rs-' + v).className = 'ropt'; });
+  updAmt();
+  document.getElementById('b6-row').style.display = 'none';
+  document.getElementById('b6tog').classList.remove('on');
+  document.getElementById('pair-res-row').style.display = 'none';
+  document.getElementById('pr-ppair').classList.remove('on');
+  document.getElementById('pr-bpair').classList.remove('on');
+  document.getElementById('pnl-val').textContent = '—';
+  document.getElementById('pnl-val').className = 'pnl-val zer';
+  document.getElementById('rec-btn').disabled = true;
+}
+
+// ═══ HISTORY ═══
+function renderHist() {
+  renderSessSelect();
+  var s = activeSess();
+  if (!s) {
+    document.getElementById('rlist').innerHTML = '<div class="empty">SELECT A SESSION</div>';
+    ['st-r','st-w','st-l'].forEach(function(id) { document.getElementById(id).textContent = '0'; });
+    document.getElementById('st-p').textContent = '₩0';
+    document.getElementById('rgrid').innerHTML = '';
+    return;
+  }
+  var rounds = s.rounds.filter(function(r) { return r.type === 'round'; });
+  var wins   = rounds.filter(function(r) { return r.pnl > 0; }).length;
+  var losses = rounds.filter(function(r) { return r.pnl < 0; }).length;
+  var tp     = rounds.reduce(function(x, r) { return x + r.pnl; }, 0);
+  document.getElementById('st-r').textContent = rounds.length;
+  document.getElementById('st-w').textContent = wins;
+  document.getElementById('st-l').textContent = losses;
+  var pe = document.getElementById('st-p');
+  pe.textContent = fmtW(tp);
+  pe.className = 'stat-v ' + (tp > 0 ? 'pos' : tp < 0 ? 'neg' : '');
+  document.getElementById('rgrid').innerHTML = rounds.map(function(r) {
+    var lbl = r.result === 'player' ? 'P' : r.result === 'banker' ? 'B' : 'T';
+    return '<div class="rd ' + r.result + '">' + lbl + '</div>';
+  }).join('');
+  var sl = { player: 'Player', banker: 'Banker', tie: 'Tie', ppair: 'P.Pair', bpair: 'B.Pair' };
+  var rl = { player: 'PLAYER', banker: 'BANKER', tie: 'TIE' };
+  if (s.rounds.length === 0) {
+    document.getElementById('rlist').innerHTML = '<div class="empty">NO RECORDS YET</div>';
+    return;
+  }
+  document.getElementById('rlist').innerHTML = s.rounds.slice().reverse().map(function(r) {
+    if (r.type === 'add-funds') {
+      return '<div class="rc" style="background:#1a1808;border-color:#8a6020">'
+        + '<div class="rn" style="color:#c8933a">#</div>'
+        + '<span class="rbadge" style="background:#1a1808;color:#e8c060;border:1px solid #5a4010">ADD</span>'
+        + '<div class="ri">資金追加</div>'
+        + '<div class="rp pos">+' + fmtW(r.amount) + '</div>'
+        + '<button class="rdel" data-sid="' + s.id + '" data-rid="' + r.id + '">×</button>'
+        + '</div>';
+    }
+    var idx = rounds.filter(function(x) { return s.rounds.indexOf(x) <= s.rounds.indexOf(r) && x.type === 'round'; }).length;
+    var ps  = (r.pnl >= 0 ? '+' : '') + fmtW(r.pnl);
+    var pc  = r.pnl > 0 ? 'pos' : r.pnl < 0 ? 'neg' : 'zer';
+    var b6n = r.b6 ? ' <span style="opacity:0.5;font-size:0.55rem">(6)</span>' : '';
+    return '<div class="rc">'
+      + '<div class="rn">' + idx + '</div>'
+      + '<span class="rbadge ' + r.result + '">' + rl[r.result] + '</span>'
+      + '<div class="ri"><strong>' + sl[r.betSide] + '</strong>&nbsp;' + fmtW(r.amount) + b6n + '</div>'
+      + '<div class="rp ' + pc + '">' + ps + '</div>'
+      + '<button class="rdel" data-sid="' + s.id + '" data-rid="' + r.id + '">×</button>'
+      + '</div>';
+  }).join('');
+}
+
+function delRound(sid, rid) {
+  if (!confirm('このラウンドを削除しますか？')) return;
+  var s = db.sessions.find(function(x) { return x.id === sid; });
+  if (!s) return;
+  s.rounds = s.rounds.filter(function(r) { return r.id !== rid; });
+  saveDB(); updateTopbar(); renderHist();
+}
+
+document.getElementById('rlist').addEventListener('click', function(e) {
+  var btn = e.target.closest ? e.target.closest('.rdel') : (e.target.classList.contains('rdel') ? e.target : null);
+  if (!btn) return;
+  delRound(btn.getAttribute('data-sid'), btn.getAttribute('data-rid'));
+});
+
+// ═══ SETTINGS ═══
+var CM = {
+  commRate:  { min: 0,  max: 10, fmt: function(v) { return v + '%'; } },
+  tieOdds:   { min: 1,  max: 30, fmt: function(v) { return v + '×'; } },
+  ppairOdds: { min: 1,  max: 30, fmt: function(v) { return v + '×'; } },
+  bpairOdds: { min: 1,  max: 30, fmt: function(v) { return v + '×'; } }
+};
+
+function adj(k, d) {
+  var m = CM[k];
+  db.config[k] = Math.min(m.max, Math.max(m.min, db.config[k] + d));
+  document.getElementById('cv-' + k).textContent = m.fmt(db.config[k]);
+}
+
+function setMode(mode) {
+  db.config.mode = mode;
+  document.getElementById('m-comm').classList.toggle('on', mode === 'commission');
+  document.getElementById('m-noco').classList.toggle('on', mode === 'nocomm');
+  document.getElementById('comm-row').style.display = mode === 'commission' ? 'flex' : 'none';
+  document.getElementById('mode-d').textContent = mode === 'commission' ? 'Banker勝利に手数料あり' : 'Banker 6勝利時は×0.5払い戻し';
+  updOddsLabels();
+}
+
+function updOddsLabels() {
+  var c = db.config;
+  document.getElementById('od-banker').textContent = c.mode === 'commission' ? '×' + (1 - c.commRate / 100).toFixed(2) : '×1(6→×0.5)';
+  document.getElementById('od-tie').textContent    = '×' + c.tieOdds;
+  document.getElementById('od-ppair').textContent  = '×' + c.ppairOdds;
+  document.getElementById('od-bpair').textContent  = '×' + c.bpairOdds;
+}
+
+function renderCfg() {
+  var c = db.config;
+  document.getElementById('cfg-init').value = c.initial;
+  document.getElementById('cv-commRate').textContent  = c.commRate  + '%';
+  document.getElementById('cv-tieOdds').textContent   = c.tieOdds   + '×';
+  document.getElementById('cv-ppairOdds').textContent = c.ppairOdds + '×';
+  document.getElementById('cv-bpairOdds').textContent = c.bpairOdds + '×';
+  setMode(c.mode);
+}
+
+function saveCfg() {
+  db.config.initial = parseInt(document.getElementById('cfg-init').value) || 500000;
+  saveDB(); updateTopbar(); updOddsLabels(); toast('SAVED');
+}
+
+function exportData() {
+  var b = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = 'baccarat_' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+}
+
+function clearAll() {
+  db = initDB(); saveDB(); updateTopbar(); renderSessSelect(); renderHist(); toast('CLEARED');
+}
+
+// ═══ MODAL EVENTS ═══
+['new-session', 'add-funds'].forEach(function(n) {
+  document.getElementById('ov-' + n).addEventListener('click', function(e) {
+    if (e.target === e.currentTarget) closeOv(n);
+  });
+});
+document.getElementById('ns-inp').addEventListener('keydown', function(e) { if (e.key === 'Enter') createSess(); });
+document.getElementById('af-inp').addEventListener('keydown', function(e) { if (e.key === 'Enter') addFunds(); });
+
+// ═══ INIT ═══
+if (db.sessions.length > 0 && !db.activeSession) db.activeSession = db.sessions[0].id;
+renderCfg(); updateTopbar(); renderSessSelect(); updOddsLabels();
+
+// Dynamic header/tab height
+function applyLayout() {
+  var hh = document.getElementById('hdr').offsetHeight;
+  var tabs = document.querySelector('.tabs');
+  tabs.style.top = hh + 'px';
+  var avail = 'calc(100vh - ' + hh + 'px - 44px)';
+  var avail2 = 'calc(100dvh - ' + hh + 'px - 44px)';
+  var pi = document.getElementById('page-input');
+  pi.style.height = avail;
+  pi.style.height = avail2;
+  document.getElementById('page-history').style.maxHeight = avail2;
+  document.getElementById('page-settings').style.maxHeight = avail2;
+}
+applyLayout();
+window.addEventListener('resize', applyLayout);
+</script>
+
+</body>
+</html>
